@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Control Horario 2027</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --azul: #0d47a1;
+      --azul2: #1565c0;
+      --gris: #f4f6f8;
+      --borde: #cfd8dc;
+      --finde: #ccccff;
+      --festivo: #70ad47;
+      --vac: #ffc000;
+      --texto: #102027;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--gris); color: var(--texto); }
+    header { position: sticky; top: 0; z-index: 20; background: linear-gradient(135deg, var(--azul), var(--azul2)); color: #fff; padding: 10px 12px; box-shadow: 0 2px 8px #0004; }
+    header h1 { font-size: 15px; margin: 0 0 2px; font-weight: 700; }
+    header .trabajador { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+    header .trabajador label { opacity: .85; font-weight: 600; }
+    header .trabajador input { flex: 1; min-width: 0; background: #ffffff26; border: 1px solid #ffffff59; border-radius: 6px; color: #fff; font-size: 13px; font-weight: 700; padding: 5px 8px; outline: none; }
+    header .trabajador input:focus { background: #ffffff47; }
+    .tabs { display: flex; overflow-x: auto; gap: 6px; padding: 8px 10px; background: #fff; border-bottom: 1px solid var(--borde); position: sticky; top: 74px; z-index: 15; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; padding: 7px 12px; border-radius: 18px; border: 1px solid var(--borde); background: #fff; font-size: 12px; font-weight: 600; color: #37474f; cursor: pointer; white-space: nowrap; }
+    .tab.active { background: var(--azul); color: #fff; border-color: var(--azul); }
+    main { padding: 10px 8px 140px; }
+    .mes-titulo { font-size: 14px; font-weight: 800; color: var(--azul); margin: 4px 4px 8px; display: flex; justify-content: space-between; align-items: center; }
+    .mes-titulo small { font-weight: 600; color: #607d8b; font-size: 11px; }
+    .tabla-wrap { overflow-x: auto; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px #0002; }
+    table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: 11px; }
+    th, td { border: 1px solid var(--borde); padding: 4px 5px; text-align: center; min-width: 34px; }
+    th { background: #eceff1; font-weight: 700; font-size: 10px; color: #37474f; position: sticky; top: 0; }
+    td.obra { text-align: left; font-weight: 700; font-size: 10.5px; background: #fafafa; position: sticky; left: 0; z-index: 5; min-width: 160px; max-width: 160px; padding: 0; display: flex; align-items: center; }
+    th.obra-h { position: sticky; left: 0; z-index: 6; min-width: 160px; max-width: 160px; background: #e0e0e0; }
+    td.obra input { flex: 1; height: 28px; border: 0; background: transparent; font-weight: 700; font-size: 10.5px; color: var(--texto); padding: 0 5px; outline: none; min-width: 0; }
+    td.obra input:focus, td.dia input:focus { background: #fffde7; box-shadow: inset 0 0 0 2px #ffb300; }
+    td.obra .btn-del { flex: 0 0 auto; width: 22px; height: 22px; border: 0; border-radius: 50%; background: #ffcdd2; color: #b71c1c; font-weight: 900; font-size: 12px; cursor: pointer; margin-right: 3px; line-height: 1; padding: 0; }
+    td.dia input { width: 34px; height: 28px; border: 0; background: transparent; text-align: center; font-size: 12px; font-weight: 600; color: var(--texto); outline: none; padding: 0; }
+    td.dia input:disabled { color: #000; font-weight: 800; cursor: not-allowed; opacity: 1; }
+    td.finde { background: var(--finde); }
+    td.festivo { background: var(--festivo); }
+    td.festivo input { color: #fff !important; }
+    td.vac { background: var(--vac); }
+    .tot { font-weight: 800; background: #e8eaf6; color: var(--azul); min-width: 44px; }
+    .pct { font-weight: 700; background: #f3e5f5; color: #6a1b9a; min-width: 52px; font-size: 10px; }
+    tr.diarias td { background: #fff8e1; font-weight: 800; }
+    tr.diarias td.obra { background: #ffe082; justify-content: center; }
+    tr.viaje td { background: #fff3e0; font-weight: 800; }
+    tr.viaje td.obra { background: #ffcc80; justify-content: center; }
+    .leyenda { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 4px; font-size: 10.5px; }
+    .leyenda span { display: flex; align-items: center; gap: 4px; }
+    .caja { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--borde); display: inline-block; }
+    .caja.f { background: var(--festivo); }
+    .caja.v { background: var(--vac); }
+    .caja.s { background: var(--finde); }
+    .barra { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--borde); display: flex; gap: 4px; padding: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); z-index: 30; box-shadow: 0 -2px 8px #0002; }
+    .barra button { flex: 1; min-width: 0; padding: 10px 4px; border: 0; border-radius: 10px; font-weight: 800; font-size: 10.5px; cursor: pointer; }
+    .btn-add { background: #e8f5e9; color: #1b5e20; }
+    .btn-vac { background: #ffc000; color: #000; }
+    .btn-guardar { background: var(--azul); color: #fff; }
+    .btn-limpiar { background: #eceff1; color: #37474f; }
+    .aviso { font-size: 10.5px; color: #546e7a; text-align: center; padding: 6px 12px; line-height: 1.4; }
+    @media print {
+      header, .tabs, .barra, .leyenda, .aviso { display: none; }
+      main { padding: 0; }
+      .tabla-wrap { box-shadow: none; border-radius: 0; }
+      table { font-size: 9px; }
+      td.dia input { width: 26px; height: 20px; }
+      td.obra .btn-del { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CONTROL HORARIO · 2027</h1>
+    <div class="trabajador">
+      <label for="trabajadorInput">TRABAJADOR:</label>
+      <input id="trabajadorInput" type="text" placeholder="Nombre del trabajador" maxlength="60">
+    </div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <main id="main"></main>
+  <div class="leyenda">
+    <span><i class="caja f"></i> FIESTA (#70AD47) — bloqueado, texto FEST</span>
+    <span><i class="caja v"></i> VACACIONES (#FFC000) — bloqueado, texto VAC</span>
+    <span><i class="caja s"></i> FIN DE SEMANA (#CCCCFF) — bloqueado</span>
+    <span>Días laborables: solo números</span>
+  </div>
+  <div class="aviso">
+    Pulsa <strong>＋ OBRA</strong> para añadir una fila nueva antes de HORAS DE VIAJE.<br>
+    Pulsa <strong>VACACIONES</strong> y luego toca un día laborable para marcarlo como VAC.
+  </div>
+  <div class="barra">
+    <button class="btn-limpiar" onclick="limpiarMes()">LIMPIAR</button>
+    <button class="btn-add" onclick="anadirObra()">＋ OBRA</button>
+    <button class="btn-vac" id="btnVac" onclick="toggleModoVac()">VACACIONES</button>
+    <button class="btn-guardar" onclick="exportarExcel()">EXPORTAR XLS</button>
+  </div>
+  <script>
+    "use strict";
+    const AÑO = 2027;
+    const OBRAS_INICIALES = ["CADIAR", "CANTORIA", "EMERGENCIA GRANADA SUR", "LA VIÑUELA", "LINEA DE LA CONCEPCIÓN", "LOPEZ FONT"];
+    const MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
+    const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const FESTIVOS = { 0: [1, 4, 5, 6], 1: [], 2: [], 3: [], 4: [1], 5: [], 6: [], 7: [15], 8: [], 9: [12], 10: [1], 11: [6, 8, 25] };
+    const CLAVE = "control_horario_2027_fqo_v5";
+    const ID_VIAJE = "__VIAJE__";
+    let datos = {};
+    let obras = [];
+    let vacaciones = {};
+    let nombreTrabajador = "FRANCISCO QUILES OTERO";
+    let mesActivo = 0;
+    let modoVac = false;
+    let siguienteId = 1;
+
+    function uid() { return "o" + siguienteId++; }
+    function cargar() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(CLAVE) || "null");
+        if (obj) {
+          datos = obj.datos || {};
+          obras = Array.isArray(obj.obras) ? obj.obras : [];
+          vacaciones = obj.vacaciones || {};
+          nombreTrabajador = obj.nombreTrabajador || nombreTrabajador;
+          siguienteId = Number.isInteger(obj.siguienteId) ? obj.siguienteId : 1;
+        }
+      } catch (error) {
+        console.warn("No se pudieron leer los datos guardados.", error);
+      }
+      if (obras.length === 0) obras = OBRAS_INICIALES.map(nombre => ({ id: uid(), nombre }));
+      obras.forEach(obra => {
+        const n = parseInt(obra.id.replace("o", ""), 10);
+        if (!Number.isNaN(n) && n >= siguienteId) siguienteId = n + 1;
+      });
+      for (let m = 0; m < 12; m++) {
+        if (!datos[m]) datos[m] = {};
+        if (!vacaciones[m]) vacaciones[m] = {};
+        obras.forEach(obra => { if (!datos[m][obra.id]) datos[m][obra.id] = {}; });
+        if (!datos[m][ID_VIAJE]) datos[m][ID_VIAJE] = {};
+      }
+    }
+    function guardar() {
+      try {
+        localStorage.setItem(CLAVE, JSON.stringify({ datos, obras, vacaciones, nombreTrabajador, siguienteId }));
+      } catch (error) {
+        console.error("No se pudieron guardar los datos. Comprueba el espacio disponible del navegador.", error);
+        alert("No se pudieron guardar los cambios en este teléfono. Exporta una copia de seguridad.");
+      }
+    }
+    function diasMes(m) { return DIAS_MES[m]; }
+    function esFinde(m, d) {
+      const dow = new Date(AÑO, m, d).getDay();
+      return dow === 0 || dow === 6;
+    }
+    function esFestivo(m, d) { return (FESTIVOS[m] || []).includes(d); }
+    function esVac(m, d) { return !!vacaciones[m][d]; }
+    function esBloqueado(m, d) { return esFinde(m, d) || esFestivo(m, d) || esVac(m, d); }
+
+    function anadirObra() {
+      const nombre = prompt("Nombre de la nueva obra:", "NUEVA OBRA");
+      if (nombre === null) return;
+      const nueva = { id: uid(), nombre: nombre.trim() || "NUEVA OBRA" };
+      obras.push(nueva);
+      for (let m = 0; m < 12; m++) datos[m][nueva.id] = {};
+      guardar();
+      renderMes();
+    }
+    function eliminarObra(idObra) {
+      const obra = obras.find(x => x.id === idObra);
+      if (!obra || !confirm(`¿Eliminar la obra "${obra.nombre}" de todos los meses?`)) return;
+      obras = obras.filter(x => x.id !== idObra);
+      for (let m = 0; m < 12; m++) delete datos[m][idObra];
+      guardar();
+      renderMes();
+    }
+    function renderTabs() {
+      const cont = document.getElementById("tabs");
+      cont.replaceChildren();
+      MESES.forEach((nombre, i) => {
+        const boton = document.createElement("button");
+        boton.className = "tab" + (i === mesActivo ? " active" : "");
+        boton.textContent = nombre;
+        boton.onclick = () => {
+          mesActivo = i;
+          modoVac = false;
+          actualizarBotonVac();
+          renderTabs();
+          renderMes();
+        };
+        cont.appendChild(boton);
+      });
+    }
+    function crearCeldaDia(m, id, d) {
+      const td = document.createElement("td");
+      td.className = "dia";
+      const bloqueado = esBloqueado(m, d);
+      if (esFestivo(m, d)) td.classList.add("festivo");
+      else if (esFinde(m, d)) td.classList.add("finde");
+      else if (esVac(m, d)) td.classList.add("vac");
+      const input = document.createElement("input");
+      input.type = "text";
+      input.inputMode = "decimal";
+      input.maxLength = 6;
+      const valor = datos[m][id][d];
+      input.value = valor !== undefined && valor !== null ? valor : "";
+      if (bloqueado) {
+        input.disabled = true;
+        input.value = esVac(m, d) ? "VAC" : esFestivo(m, d) ? "FEST" : "";
+      } else {
+        input.addEventListener("input", event => {
+          const s = event.target.value.replace(",", ".").trim();
+          if (s === "") delete datos[m][id][d];
+          else if (/^-?\d*\.?\d*$/.test(s) && !Number.isNaN(Number.parseFloat(s))) datos[m][id][d] = Number.parseFloat(s);
+          else {
+            event.target.value = datos[m][id][d] !== undefined ? datos[m][id][d] : "";
+            return;
+          }
+          guardar();
+          recalcular(m);
+        });
+        input.addEventListener("blur", event => {
+          const s = event.target.value.replace(",", ".").trim();
+          if (s !== "" && !Number.isNaN(Number.parseFloat(s))) {
+            datos[m][id][d] = Number.parseFloat(s);
+            event.target.value = datos[m][id][d];
+          } else if (s === "") {
+            delete datos[m][id][d];
+            event.target.value = "";
+          }
+          guardar();
+          recalcular(m);
+        });
+      }
+      td.appendChild(input);
+      return td;
+    }
+    function renderMes() {
+      const m = mesActivo;
+      const nd = diasMes(m);
+      const main = document.getElementById("main");
+      main.replaceChildren();
+      const titulo = document.createElement("div");
+      titulo.className = "mes-titulo";
+      const nombreMes = document.createElement("span");
+      nombreMes.textContent = `${MESES[m]} ${AÑO}`;
+      const resumen = document.createElement("small");
+      resumen.textContent = `${nd} días · ${obras.length} obras`;
+      titulo.append(nombreMes, resumen);
+      main.appendChild(titulo);
+      const wrap = document.createElement("div");
+      wrap.className = "tabla-wrap";
+      const tabla = document.createElement("table");
+      const thead = document.createElement("thead");
+      const trh = document.createElement("tr");
+      const thObra = document.createElement("th");
+      thObra.className = "obra-h";
+      thObra.textContent = "OBRA";
+      trh.appendChild(thObra);
+      for (let d = 1; d <= nd; d++) {
+        const th = document.createElement("th");
+        th.textContent = d;
+        if (esFestivo(m, d)) { th.style.background = "#70AD47"; th.style.color = "#fff"; }
+        else if (esFinde(m, d)) th.style.background = "#CCCCFF";
+        trh.appendChild(th);
+      }
+      for (const texto of ["HORAS", "%"]) {
+        const th = document.createElement("th");
+        th.textContent = texto;
+        trh.appendChild(th);
+      }
+      thead.appendChild(trh);
+      tabla.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      obras.forEach(obra => {
+        const tr = document.createElement("tr");
+        const tdObra = document.createElement("td");
+        tdObra.className = "obra";
+        const nombre = document.createElement("input");
+        nombre.type = "text";
+        nombre.maxLength = 40;
+        nombre.value = obra.nombre;
+        nombre.title = "Editar nombre de la obra";
+        nombre.addEventListener("input", event => { obra.nombre = event.target.value; guardar(); });
+        const borrar = document.createElement("button");
+        borrar.className = "btn-del";
+        borrar.textContent = "✕";
+        borrar.title = "Eliminar esta obra";
+        borrar.onclick = () => eliminarObra(obra.id);
+        tdObra.append(nombre, borrar);
+        tr.appendChild(tdObra);
+        for (let d = 1; d <= nd; d++) tr.appendChild(crearCeldaDia(m, obra.id, d));
+        const total = document.createElement("td");
+        total.className = "tot";
+        total.id = `tot-${m}-${obra.id}`;
+        const porcentaje = document.createElement("td");
+        porcentaje.className = "pct";
+        porcentaje.id = `pct-${m}-${obra.id}`;
+        tr.append(total, porcentaje);
+        tbody.appendChild(tr);
+      });
+      const viaje = document.createElement("tr");
+      viaje.className = "viaje";
+      const viajeLabel = document.createElement("td");
+      viajeLabel.className = "obra";
+      viajeLabel.textContent = "HORAS DE VIAJE";
+      viaje.appendChild(viajeLabel);
+      for (let d = 1; d <= nd; d++) viaje.appendChild(crearCeldaDia(m, ID_VIAJE, d));
+      const viajeTotal = document.createElement("td");
+      viajeTotal.className = "tot";
+      viajeTotal.id = `tot-${m}-${ID_VIAJE}`;
+      const viajePct = document.createElement("td");
+      viajePct.className = "pct";
+      viajePct.id = `pct-${m}-${ID_VIAJE}`;
+      viaje.append(viajeTotal, viajePct);
+      tbody.appendChild(viaje);
+      const diarias = document.createElement("tr");
+      diarias.className = "diarias";
+      const diariasLabel = document.createElement("td");
+      diariasLabel.className = "obra";
+      diariasLabel.textContent = "DIARIAS";
+      diarias.appendChild(diariasLabel);
+      for (let d = 1; d <= nd; d++) {
+        const td = document.createElement("td");
+        td.id = `dia-${m}-${d}`;
+        if (esFestivo(m, d)) td.classList.add("festivo");
+        else if (esFinde(m, d)) td.classList.add("finde");
+        else if (esVac(m, d)) td.classList.add("vac");
+        diarias.appendChild(td);
+      }
+      const diariasTotal = document.createElement("td");
+      diariasTotal.className = "tot";
+      diariasTotal.id = `tot-diarias-${m}`;
+      const diariasPct = document.createElement("td");
+      diariasPct.className = "pct";
+      diariasPct.id = `pct-diarias-${m}`;
+      diarias.append(diariasTotal, diariasPct);
+      tbody.appendChild(diarias);
+      tabla.appendChild(tbody);
+      wrap.appendChild(tabla);
+      main.appendChild(wrap);
+      recalcular(m);
+    }
+    function recalcular(m) {
+      const nd = diasMes(m);
+      const totalDia = new Array(nd + 1).fill(0);
+      const filas = [...obras.map(obra => obra.id), ID_VIAJE];
+      let totalMes = 0;
+      filas.forEach(id => {
+        let total = 0;
+        for (let d = 1; d <= nd; d++) {
+          if (esBloqueado(m, d)) continue;
+          const valor = datos[m][id][d];
+          if (typeof valor === "number" && Number.isFinite(valor)) {
+            total += valor;
+            totalDia[d] += valor;
+          }
+        }
+        const celda = document.getElementById(`tot-${m}-${id}`);
+        if (celda) celda.textContent = total;
+        totalMes += total;
+      });
+      filas.forEach(id => {
+        let total = 0;
+        for (let d = 1; d <= nd; d++) {
+          const valor = datos[m][id][d];
+          if (!esBloqueado(m, d) && typeof valor === "number" && Number.isFinite(valor)) total += valor;
+        }
+        const celda = document.getElementById(`pct-${m}-${id}`);
+        if (celda) celda.textContent = totalMes > 0 ? ((total / totalMes) * 100).toFixed(1) + "%" : "—";
+      });
+      for (let d = 1; d <= nd; d++) {
+        const celda = document.getElementById(`dia-${m}-${d}`);
+        if (celda) celda.textContent = totalDia[d] > 0 ? totalDia[d] : "";
+      }
+      const total = document.getElementById(`tot-diarias-${m}`);
+      const porcentaje = document.getElementById(`pct-diarias-${m}`);
+      if (total) total.textContent = totalMes;
+      if (porcentaje) porcentaje.textContent = totalMes > 0 ? "100%" : "—";
+    }
+    function actualizarBotonVac() {
+      const boton = document.getElementById("btnVac");
+      boton.textContent = modoVac ? "✔ MARCAR" : "VACACIONES";
+      boton.style.background = modoVac ? "#66bb6a" : "#FFC000";
+      boton.style.color = modoVac ? "#fff" : "#000";
+    }
+    function toggleModoVac() {
+      modoVac = !modoVac;
+      actualizarBotonVac();
+      const main = document.getElementById("main");
+      if (modoVac) main.addEventListener("click", clickEnDiaVac, true);
+      else main.removeEventListener("click", clickEnDiaVac, true);
+    }
+    function clickEnDiaVac(event) {
+      if (!modoVac) return;
+      const td = event.target.closest("td.dia");
+      if (!td) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const d = td.cellIndex;
+      const m = mesActivo;
+      if (!d || esFinde(m, d) || esFestivo(m, d)) return;
+      if (vacaciones[m][d]) delete vacaciones[m][d];
+      else {
+        vacaciones[m][d] = true;
+        obras.forEach(obra => { delete datos[m][obra.id][d]; });
+        delete datos[m][ID_VIAJE][d];
+      }
+      guardar();
+      renderMes();
+    }
+    function limpiarMes() {
+      if (!confirm("¿Borrar todos los datos de " + MESES[mesActivo] + "?")) return;
+      datos[mesActivo] = {};
+      vacaciones[mesActivo] = {};
+      obras.forEach(obra => { datos[mesActivo][obra.id] = {}; });
+      datos[mesActivo][ID_VIAJE] = {};
+      guardar();
+      renderMes();
+    }
+    function escaparHtml(valor) {
+      return String(valor).replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[caracter]);
+    }
+    function exportarExcel() {
+      const m = mesActivo;
+      const nd = diasMes(m);
+      const trabajador = nombreTrabajador.trim() || "SIN NOMBRE";
+      const sugerido = `Control_Horario_${MESES[m]}_${AÑO}_${trabajador.replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_")}`;
+      const elegido = prompt("Nombre del archivo Excel (sin extensión):", sugerido);
+      if (elegido === null) return;
+      const base = elegido.trim().replace(/\.xls$/i, "").replace(/[\\/:*?"<>|]/g, "_").replace(/[. ]+$/g, "") || "Control_Horario";
+      const filas = [...obras.map(obra => ({ id: obra.id, nombre: obra.nombre })), { id: ID_VIAJE, nombre: "HORAS DE VIAJE" }];
+      let totalMes = 0;
+      filas.forEach(fila => {
+        for (let d = 1; d <= nd; d++) {
+          const valor = datos[m][fila.id][d];
+          if (!esBloqueado(m, d) && typeof valor === "number") totalMes += valor;
+        }
+      });
+      const celdas = valores => "<tr>" + valores.map(valor => `<td>${escaparHtml(valor)}</td>`).join("") + "</tr>";
+      let html = '<!doctype html><html><head><meta charset="utf-8"></head><body><table border="1">';
+      html += celdas(["TRABAJADOR", trabajador]) + celdas(["AÑO", AÑO]) + celdas(["MES", MESES[m]]);
+      html += "<tr></tr>" + celdas(["OBRA", ...Array.from({ length: nd }, (_, i) => i + 1), "HORAS", "PORCENTAJE"]);
+      filas.forEach(fila => {
+        let total = 0;
+        const valores = [fila.nombre];
+        for (let d = 1; d <= nd; d++) {
+          const valor = datos[m][fila.id][d];
+          if (esBloqueado(m, d)) valores.push(esVac(m, d) ? "VAC" : esFestivo(m, d) ? "FEST" : "FINDE");
+          else {
+            valores.push(valor === undefined ? "" : valor);
+            if (typeof valor === "number") total += valor;
+          }
+        }
+        valores.push(total, totalMes > 0 ? ((total / totalMes) * 100).toFixed(1) + "%" : "—");
+        html += celdas(valores);
+      });
+      const sumasDiarias = ["DIARIAS"];
+      for (let d = 1; d <= nd; d++) {
+        let suma = 0;
+        filas.forEach(fila => {
+          const valor = datos[m][fila.id][d];
+          if (!esBloqueado(m, d) && typeof valor === "number") suma += valor;
+        });
+        sumasDiarias.push(esBloqueado(m, d) ? "" : suma || "");
+      }
+      sumasDiarias.push(totalMes, totalMes > 0 ? "100%" : "—");
+      html += celdas(sumasDiarias) + "</table></body></html>";
+      const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `${base}.xls`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    cargar();
+    const trabajadorInput = document.getElementById("trabajadorInput");
+    trabajadorInput.value = nombreTrabajador;
+    trabajadorInput.addEventListener("input", event => {
+      nombreTrabajador = event.target.value;
+      guardar();
+    });
+    renderTabs();
+    renderMes();
+    actualizarBotonVac();
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.error("No se pudo activar el modo sin conexión.", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
