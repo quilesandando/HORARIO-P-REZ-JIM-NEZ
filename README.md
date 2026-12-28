@@ -4,7 +4,7 @@ Aplicación web instalable para registrar las horas trabajadas por obra, horas d
 
 ## Uso e instalación en Android
 
-La aplicación se publica automáticamente en GitHub Pages al actualizar `main`: https://quilesandando.github.io/HORARIO-P-REZ-JIM-NEZ/. Abre esa dirección en Chrome en el OPPO A60 con ColorOS y selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**. La aplicación conserva los datos en ese navegador y puede abrirse sin conexión después de la primera carga.
+El flujo de publicación está configurado, pero primero hay que habilitar GitHub Pages para este repositorio con **Settings → Pages → Build and deployment → Source: GitHub Actions**. Después, cada actualización de `main` se publicará en https://quilesandando.github.io/HORARIO-P-REZ-JIM-NEZ/. Abre esa dirección en Chrome en el OPPO A60 con ColorOS y selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**. La aplicación conserva los datos en ese navegador y puede abrirse sin conexión después de la primera carga.
 
 Para empaquetarla como APK, usa la URL HTTPS publicada en [PWABuilder](https://www.pwabuilder.com/) y genera un paquete Android. `manifest.json` configura la PWA, pero no es por sí solo un archivo APK ni un proyecto Android compilable.
 
