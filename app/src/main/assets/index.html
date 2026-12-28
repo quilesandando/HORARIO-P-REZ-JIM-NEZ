@@ -78,6 +78,10 @@
       td.dia input { width: 26px; height: 20px; }
       td.obra .btn-del { display: none; }
     }
+    dialog { width: min(92vw, 420px); border: 0; border-radius: 12px; padding: 16px; box-shadow: 0 8px 30px #0006; }
+    dialog input { width: 100%; font-size: 16px; padding: 8px; margin-top: 10px; }
+    dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 14px 0 0; }
+    dialog button { padding: 10px 16px; border: 0; border-radius: 8px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -106,6 +110,11 @@
     <button class="btn-vac" id="btnVac" onclick="toggleModoVac()">VACACIONES</button>
     <button class="btn-guardar" onclick="exportarExcel()">EXPORTAR XLS</button>
   </div>
+  <dialog id="dlg">
+    <div id="dlgTexto"></div>
+    <input id="dlgCampo" type="text" maxlength="60">
+    <menu><button id="dlgNo">CANCELAR</button><button id="dlgSi" class="btn-guardar">ACEPTAR</button></menu>
+  </dialog>
   <script>
     "use strict";
     const AÑO = 2027;
@@ -122,6 +131,20 @@
     let mesActivo = 0;
     let modoVac = false;
     let siguienteId = 1;
+
+    function dialogo(texto, valor) {
+      return new Promise(resolver => {
+        const dlg = document.getElementById("dlg"), campo = document.getElementById("dlgCampo");
+        document.getElementById("dlgTexto").textContent = texto;
+        campo.hidden = valor === undefined;
+        campo.value = valor === undefined ? "" : valor;
+        const fin = ok => { dlg.close(); resolver(ok ? (valor === undefined ? true : campo.value) : null); };
+        document.getElementById("dlgSi").onclick = () => fin(true);
+        document.getElementById("dlgNo").onclick = () => fin(false);
+        dlg.oncancel = () => resolver(null);
+        dlg.showModal();
+      });
+    }
 
     function uid() { return "o" + siguienteId++; }
     function cargar() {
@@ -166,8 +189,8 @@
     function esVac(m, d) { return !!vacaciones[m][d]; }
     function esBloqueado(m, d) { return esFinde(m, d) || esFestivo(m, d) || esVac(m, d); }
 
-    function anadirObra() {
-      const nombre = prompt("Nombre de la nueva obra:", "NUEVA OBRA");
+    async function anadirObra() {
+      const nombre = await dialogo("Nombre de la nueva obra:", "NUEVA OBRA");
       if (nombre === null) return;
       const nueva = { id: uid(), nombre: nombre.trim() || "NUEVA OBRA" };
       obras.push(nueva);
@@ -175,9 +198,9 @@
       guardar();
       renderMes();
     }
-    function eliminarObra(idObra) {
+    async function eliminarObra(idObra) {
       const obra = obras.find(x => x.id === idObra);
-      if (!obra || !confirm(`¿Eliminar la obra "${obra.nombre}" de todos los meses?`)) return;
+      if (!obra || !await dialogo(`¿Eliminar la obra "${obra.nombre}" de todos los meses?`)) return;
       obras = obras.filter(x => x.id !== idObra);
       for (let m = 0; m < 12; m++) delete datos[m][idObra];
       guardar();
@@ -418,12 +441,10 @@
       guardar();
       renderMes();
     }
-    function limpiarMes() {
-      if (!confirm("¿Borrar todos los datos de " + MESES[mesActivo] + "?")) return;
-      datos[mesActivo] = {};
-      vacaciones[mesActivo] = {};
-      obras.forEach(obra => { datos[mesActivo][obra.id] = {}; });
-      datos[mesActivo][ID_VIAJE] = {};
+    async function limpiarMes() {
+      const m = mesActivo;
+      if (!await dialogo(`¿Borrar todas las horas de ${MESES[m]}?`)) return;
+      [...obras.map(obra => obra.id), ID_VIAJE].forEach(id => { datos[m][id] = {}; });
       guardar();
       renderMes();
     }
@@ -432,12 +453,14 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[caracter]);
     }
-    function exportarExcel() {
+    async function exportarExcel() {
       const m = mesActivo;
       const nd = diasMes(m);
       const trabajador = nombreTrabajador.trim() || "SIN NOMBRE";
       const sugerido = `Control_Horario_${MESES[m]}_${AÑO}_${trabajador.replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_")}`;
-      const elegido = prompt("Nombre del archivo Excel (sin extensión):", sugerido);
+      const enApk = location.protocol === "file:";
+      const puedeGuardar = !enApk || !!window.Android;
+      const elegido = puedeGuardar ? await dialogo("Nombre del archivo Excel (sin extensión):", sugerido) : sugerido;
       if (elegido === null) return;
       const base = elegido.trim().replace(/\.xls$/i, "").replace(/[\\/:*?"<>|]/g, "_").replace(/[. ]+$/g, "") || "Control_Horario";
       const filas = [...obras.map(obra => ({ id: obra.id, nombre: obra.nombre })), { id: ID_VIAJE, nombre: "HORAS DE VIAJE" }];
@@ -477,6 +500,26 @@
       }
       sumasDiarias.push(totalMes, totalMes > 0 ? "100%" : "—");
       html += celdas(sumasDiarias) + "</table></body></html>";
+      if (window.Android) {
+        const bytes = new TextEncoder().encode("\ufeff" + html);
+        Android.saveFile(btoa(Array.from(bytes, b => String.fromCharCode(b)).join("")), `${base}.xls`);
+        return;
+      }
+      if (!puedeGuardar) {
+        // Este APK no puede crear archivos: se copia la tabla para pegarla en Excel
+        const caja = document.createElement("div");
+        caja.innerHTML = html.slice(html.indexOf("<table"), html.indexOf("</body>"));
+        document.body.appendChild(caja);
+        const rango = document.createRange();
+        rango.selectNode(caja.firstChild);
+        getSelection().removeAllRanges();
+        getSelection().addRange(rango);
+        const copiado = document.execCommand("copy");
+        getSelection().removeAllRanges();
+        caja.remove();
+        await dialogo(copiado ? "Tabla copiada. Abre Excel, toca una celda y pulsa Pegar." : "No se pudo copiar la tabla.");
+        return;
+      }
       const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const enlace = document.createElement("a");
