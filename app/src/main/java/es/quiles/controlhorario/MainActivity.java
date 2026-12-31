@@ -5,6 +5,8 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -19,11 +21,12 @@ public class MainActivity extends Activity {
     private static final int GUARDAR = 2;
     private ValueCallback<Uri[]> archivoElegido;
     private byte[] pendiente;
+    private WebView web;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        WebView web = new WebView(this);
+        web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.addJavascriptInterface(new Puente(), "Android");
@@ -50,6 +53,18 @@ public class MainActivity extends Activity {
     }
 
     private class Puente {
+        @JavascriptInterface
+        public void printPdf(String titulo) {
+            runOnUiThread(() -> {
+                PrintManager manager = (PrintManager) getSystemService(PRINT_SERVICE);
+                PrintAttributes attributes = new PrintAttributes.Builder()
+                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape())
+                        .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+                        .build();
+                manager.print(titulo, web.createPrintDocumentAdapter(titulo), attributes);
+            });
+        }
+
         @JavascriptInterface
         public void saveFile(String base64, String nombre) {
             byte[] datos = Base64.decode(base64, Base64.DEFAULT);
