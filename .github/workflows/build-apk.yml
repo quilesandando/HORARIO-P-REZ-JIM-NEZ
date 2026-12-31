@@ -32,10 +32,10 @@ jobs:
       - name: Compilar APK y AAB Release
         run: ./gradlew assembleRelease bundleRelease
 
-      - name: Instalar Android Build Tools para firmar
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "build-tools;29.0.3"
+      - name: Configurar SDK de Android para firmar
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools build-tools;29.0.3'
 
       - name: Firmar APK
         id: sign_apk
