@@ -1,5 +1,38 @@
 plugins { id 'com.android.application' }
+def signingNames = [
+    "ANDROID_KEYSTORE_PATH",
+    "ANDROID_KEYSTORE_PASSWORD",
+    "ANDROID_KEY_ALIAS",
+    "ANDROID_KEY_PASSWORD"
+]
+def signingValues = signingNames.collectEntries { [(it): System.getenv(it)] }
+def hasSigningValues = signingValues.values().any { it != null && !it.trim().isEmpty() }
+def signingConfigured = signingValues.values().every { it != null && !it.trim().isEmpty() }
 
+if (hasSigningValues && !signingConfigured) {
+    throw new GradleException("Faltan variables de entorno para firmar el APK.")
+}
+
+android {
+    signingConfigs {
+        release {
+            if (signingConfigured) {
+                storeFile file(signingValues["ANDROID_KEYSTORE_PATH"])
+                storePassword signingValues["ANDROID_KEYSTORE_PASSWORD"]
+                keyAlias signingValues["ANDROID_KEY_ALIAS"]
+                keyPassword signingValues["ANDROID_KEY_PASSWORD"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (signingConfigured) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
 android {
     namespace 'es.quiles.controlhorario'
     compileSdk 34
