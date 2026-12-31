@@ -24,8 +24,18 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Generar Gradle Wrapper
+        run: |
+          gradle wrapper --gradle-version 8.7
+          chmod +x gradlew
+
       - name: Compilar APK y AAB Release
-        run: gradle assembleRelease bundleRelease
+        run: ./gradlew assembleRelease bundleRelease
+
+      - name: Instalar Android Build Tools para firmar
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "build-tools;29.0.3"
 
       - name: Firmar APK
         id: sign_apk
