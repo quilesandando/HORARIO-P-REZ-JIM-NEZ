@@ -3,7 +3,7 @@ name: Build Signed APK & AAB
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: # Permite ejecutarlo manualmente desde la pestaña Actions
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,11 +19,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Dar permisos a Gradlew
-        run: chmod +x gradlew
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Compilar APK y AAB Release
-        run: ./gradlew assembleRelease bundleRelease
+        run: gradle assembleRelease bundleRelease
 
       - name: Firmar APK
         id: sign_apk
