@@ -445,6 +445,7 @@
       const m = mesActivo;
       if (!await dialogo(`¿Borrar todas las horas de ${MESES[m]}?`)) return;
       [...obras.map(obra => obra.id), ID_VIAJE].forEach(id => { datos[m][id] = {}; });
+      vacaciones[m] = {};
       guardar();
       renderMes();
     }

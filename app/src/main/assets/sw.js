@@ -1,4 +1,4 @@
-const CACHE_NAME = "control-horario-2027-v2";
+const CACHE_NAME = "control-horario-2027-v3";
 const APP_FILES = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
