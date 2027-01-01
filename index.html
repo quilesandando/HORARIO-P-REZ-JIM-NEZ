@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#0f3d8a">
+  <meta name="theme-color" content="#0d47a1">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,710 +12,129 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
     :root {
-      --azul: #0f3d8a;
-      --azul-2: #1d5fd1;
-      --azul-suave: #eef4ff;
-      --fondo: #f3f6fa;
-      --superficie: #ffffff;
-      --superficie-2: #f8fafc;
-      --borde: #dce3ec;
-      --texto: #0f172a;
-      --muted: #64748b;
-      --finde: #e0e7ff;
-      --finde-texto: #3730a3;
-      --festivo: #dcfce7;
-      --festivo-solido: #16a34a;
-      --festivo-texto: #14532d;
-      --vac: #fef3c7;
-      --vac-solido: #d97706;
-      --vac-texto: #78350f;
-      --viaje-bg: #fff7ed;
-      --viaje-borde: #fed7aa;
-      --diarias-bg: #eff6ff;
-      --sombra: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --radio: 14px;
+      --azul: #0d47a1;
+      --azul2: #1565c0;
+      --gris: #f4f6f8;
+      --borde: #cfd8dc;
+      --finde: #ccccff;
+      --festivo: #70ad47;
+      --vac: #ffc000;
+      --texto: #102027;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--fondo);
-      color: var(--texto);
-      font-variant-numeric: tabular-nums;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: linear-gradient(135deg, var(--azul), var(--azul-2));
-      color: #fff;
-      padding: 12px 14px;
-      box-shadow: 0 6px 20px rgba(15, 61, 138, 0.22);
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    header h1 {
-      font-size: 15px;
-      margin: 0;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .badge-anio {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .trabajador {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      font-size: 11px;
-    }
-
-    .trabajador label {
-      opacity: 0.9;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .trabajador input {
-      flex: 1;
-      min-width: 0;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 10px;
-      outline: none;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .trabajador input::placeholder { color: rgba(255, 255, 255, 0.65); }
-    .trabajador input:focus {
-      background: rgba(255, 255, 255, 0.26);
-      border-color: #fff;
-    }
-
-    .subbar {
-      position: sticky;
-      top: 84px;
-      z-index: 25;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--borde);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-    }
-
-    .tabs {
-      display: flex;
-      overflow-x: auto;
-      gap: 6px;
-      flex: 1;
-      scrollbar-width: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--gris); color: var(--texto); }
+    header { position: sticky; top: 0; z-index: 20; background: linear-gradient(135deg, var(--azul), var(--azul2)); color: #fff; padding: 10px 12px; box-shadow: 0 2px 8px #0004; }
+    header h1 { font-size: 15px; margin: 0 0 2px; font-weight: 700; }
+    header .trabajador { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+    header .trabajador label { opacity: .85; font-weight: 600; }
+    header .trabajador input { flex: 1; min-width: 0; background: #ffffff26; border: 1px solid #ffffff59; border-radius: 6px; color: #fff; font-size: 13px; font-weight: 700; padding: 5px 8px; outline: none; }
+    header .trabajador input:focus { background: #ffffff47; }
+    .tabs { display: flex; overflow-x: auto; gap: 6px; padding: 8px 10px; background: #fff; border-bottom: 1px solid var(--borde); position: sticky; top: 74px; z-index: 15; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
-
-    .tab {
-      flex: 0 0 auto;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: var(--superficie);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-
-    .tab.active {
-      background: var(--azul);
-      color: #fff;
-      border-color: var(--azul);
-      box-shadow: 0 2px 8px rgba(15, 61, 138, 0.25);
-    }
-
-    .vista-switch {
-      display: flex;
-      background: var(--fondo);
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 2px;
-      flex-shrink: 0;
-    }
-
-    .vista-switch button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .vista-switch button.active {
-      background: #fff;
-      color: var(--azul);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 10px 148px;
-    }
-
-    .resumen-mes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .kpi {
-      background: var(--superficie);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 10px 12px;
-      box-shadow: var(--sombra);
-    }
-
-    .kpi small {
-      display: block;
-      font-size: 10.5px;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .kpi strong {
-      display: block;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--azul);
-      margin-top: 2px;
-    }
-
-    .mes-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 0 2px 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mes-titulo {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--texto);
-      margin: 0;
-    }
-
-    .mes-meta {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Vista Tabla */
-    .tabla-wrap {
-      overflow-x: auto;
-      background: var(--superficie);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio);
-      box-shadow: var(--sombra);
-    }
-
-    table {
-      border-collapse: separate;
-      border-spacing: 0;
-      width: max-content;
-      min-width: 100%;
-      font-size: 11.5px;
-    }
-
-    th, td {
-      border-right: 1px solid var(--borde);
-      border-bottom: 1px solid var(--borde);
-      padding: 0;
-      text-align: center;
-      min-width: 36px;
-    }
-
-    th {
-      background: var(--superficie-2);
-      font-weight: 700;
-      font-size: 10.5px;
-      color: var(--muted);
-      height: 34px;
-      position: sticky;
-      top: 0;
-      z-index: 4;
-    }
-
-    th.obra-h, td.obra {
-      position: sticky;
-      left: 0;
-      min-width: 186px;
-      max-width: 186px;
-      text-align: left;
-    }
-
-    th.obra-h {
-      z-index: 6;
-      background: #eef2f7;
-      color: var(--texto);
-      padding: 0 10px;
-      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.05);
-    }
-
-    td.obra {
-      z-index: 5;
-      background: var(--superficie);
-      display: flex;
-      align-items: center;
-      height: 36px;
-      padding: 0 6px 0 8px;
-      gap: 4px;
-      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.05);
-    }
-
-    td.obra input {
-      flex: 1;
-      min-width: 0;
-      height: 100%;
-      border: 0;
-      background: transparent;
-      font-weight: 700;
-      font-size: 11px;
-      color: var(--texto);
-      outline: none;
-    }
-
-    td.obra input:focus {
-      background: var(--azul-suave);
-      border-radius: 6px;
-      padding: 0 6px;
-    }
-
-    .btn-del {
-      flex: 0 0 auto;
-      width: 22px;
-      height: 22px;
-      border: 0;
-      border-radius: 7px;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-weight: 800;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    td.dia input {
-      width: 36px;
-      height: 36px;
-      border: 0;
-      background: transparent;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--texto);
-      outline: none;
-    }
-
-    td.dia input:focus {
-      background: #fffbeb;
-      box-shadow: inset 0 0 0 2px var(--azul-2);
-    }
-
-    td.dia input:disabled {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      cursor: not-allowed;
-      opacity: 1;
-    }
-
-    th.finde, td.finde { background: var(--finde); color: var(--finde-texto); }
-    th.festivo, td.festivo { background: var(--festivo); color: var(--festivo-texto); }
-    td.festivo input:disabled { color: var(--festivo-texto); }
-    td.vac { background: var(--vac); color: var(--vac-texto); }
-    td.vac input:disabled { color: var(--vac-texto); }
-
-    .tot {
-      font-weight: 800;
-      background: #f1f5f9;
-      color: var(--azul);
-      min-width: 52px;
-      padding: 0 6px;
-    }
-
-    .pct {
-      font-weight: 700;
-      background: #f8fafc;
-      color: #475569;
-      min-width: 58px;
-      padding: 0 6px;
-      font-size: 10.5px;
-    }
-
-    tr.viaje td { background: var(--viaje-bg); }
-    tr.viaje td.obra { background: #ffedd5; color: #9a3412; font-weight: 800; }
-
-    tr.diarias td { background: var(--diarias-bg); font-weight: 800; }
-    tr.diarias td.obra { background: #dbeafe; color: var(--azul); justify-content: center; }
-
-    /* Vista Formulario */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 780px) {
-      .form-grid { grid-template-columns: 340px 1fr; align-items: start; }
-    }
-
-    .card {
-      background: var(--superficie);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio);
-      padding: 14px;
-      box-shadow: var(--sombra);
-    }
-
-    .dia-selector-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .dia-selector-top button {
-      border: 1px solid var(--borde);
-      background: var(--superficie-2);
-      color: var(--texto);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .dias-chips {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-    }
-
-    .dia-chip {
-      border: 1px solid var(--borde);
-      background: #fff;
-      border-radius: 9px;
-      padding: 7px 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--texto);
-      cursor: pointer;
-      position: relative;
-    }
-
-    .dia-chip.finde { background: var(--finde); color: var(--finde-texto); border-color: transparent; }
-    .dia-chip.festivo { background: var(--festivo); color: var(--festivo-texto); border-color: transparent; }
-    .dia-chip.vac { background: var(--vac); color: var(--vac-texto); border-color: transparent; }
-    .dia-chip.con-horas::after {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--azul-2);
-      position: absolute;
-      bottom: 3px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-    .dia-chip.active {
-      outline: 2.5px solid var(--azul);
-      outline-offset: 1px;
-    }
-
-    .estado-dia {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--borde);
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .estado-dia h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .pill.laborable { background: var(--azul-suave); color: var(--azul); }
-    .pill.finde { background: var(--finde); color: var(--finde-texto); }
-    .pill.festivo { background: var(--festivo); color: var(--festivo-texto); }
-    .pill.vac { background: var(--vac); color: var(--vac-texto); }
-
-    .campo-obra {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 10px 12px;
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      background: var(--superficie-2);
-      margin-bottom: 10px;
-    }
-
-    .campo-obra.viaje {
-      background: var(--viaje-bg);
-      border-color: var(--viaje-borde);
-    }
-
-    .campo-obra-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .campo-obra-top label {
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .campo-obra-controls {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .campo-obra input {
-      width: 82px;
-      padding: 7px 9px;
-      border: 1px solid var(--borde);
-      border-radius: 9px;
-      background: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-    }
-
-    .campo-obra input:focus { border-color: var(--azul-2); }
-    .campo-obra input:disabled { background: #e2e8f0; color: var(--muted); }
-
-    .quick-btn {
-      border: 1px solid var(--borde);
-      background: #fff;
-      color: var(--texto);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .quick-btn:hover { border-color: var(--azul-2); color: var(--azul); }
-
-    .leyenda {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 12px 4px 4px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .leyenda span { display: flex; align-items: center; gap: 6px; }
-    .caja { width: 13px; height: 13px; border-radius: 4px; border: 1px solid var(--borde); display: inline-block; }
-    .caja.f { background: var(--festivo); border-color: var(--festivo-solido); }
-    .caja.v { background: var(--vac); border-color: var(--vac-solido); }
-    .caja.s { background: var(--finde); border-color: var(--finde-texto); }
-
-    .aviso {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      padding: 6px 12px;
-      line-height: 1.45;
-    }
-
-    .barra {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--borde);
-      display: flex;
-      gap: 6px;
-      padding: 8px;
-      padding-bottom: max(8px, env(safe-area-inset-bottom));
-      z-index: 35;
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
-    }
-
-    .barra button {
-      flex: 1;
-      min-width: 0;
-      padding: 11px 6px;
-      border: 0;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .btn-add { background: #dcfce7; color: #166534; }
-    .btn-vac { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d !important; }
+    .tab { flex: 0 0 auto; padding: 7px 12px; border-radius: 18px; border: 1px solid var(--borde); background: #fff; font-size: 12px; font-weight: 600; color: #37474f; cursor: pointer; white-space: nowrap; }
+    .tab.active { background: var(--azul); color: #fff; border-color: var(--azul); }
+    main { padding: 10px 8px 140px; }
+    .mes-titulo { font-size: 14px; font-weight: 800; color: var(--azul); margin: 4px 4px 8px; display: flex; justify-content: space-between; align-items: center; }
+    .mes-titulo small { font-weight: 600; color: #607d8b; font-size: 11px; }
+    .tabla-wrap { overflow-x: auto; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px #0002; }
+    table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: 11px; }
+    th, td { border: 1px solid var(--borde); padding: 4px 5px; text-align: center; min-width: 34px; }
+    th { background: #eceff1; font-weight: 700; font-size: 10px; color: #37474f; position: sticky; top: 0; }
+    td.obra { text-align: left; font-weight: 700; font-size: 10.5px; background: #fafafa; position: sticky; left: 0; z-index: 5; min-width: 160px; max-width: 160px; padding: 0; display: flex; align-items: center; }
+    th.obra-h { position: sticky; left: 0; z-index: 6; min-width: 160px; max-width: 160px; background: #e0e0e0; }
+    td.obra input { flex: 1; height: 28px; border: 0; background: transparent; font-weight: 700; font-size: 10.5px; color: var(--texto); padding: 0 5px; outline: none; min-width: 0; }
+    td.obra input:focus, td.dia input:focus { background: #fffde7; box-shadow: inset 0 0 0 2px #ffb300; }
+    td.obra .btn-del { flex: 0 0 auto; width: 22px; height: 22px; border: 0; border-radius: 50%; background: #ffcdd2; color: #b71c1c; font-weight: 900; font-size: 12px; cursor: pointer; margin-right: 3px; line-height: 1; padding: 0; }
+    td.dia input { width: 34px; height: 28px; border: 0; background: transparent; text-align: center; font-size: 12px; font-weight: 600; color: var(--texto); outline: none; padding: 0; }
+    td.dia input:disabled { color: #000; font-weight: 800; cursor: not-allowed; opacity: 1; }
+    td.finde { background: var(--finde); }
+    td.festivo { background: var(--festivo); }
+    td.festivo input { color: #fff !important; }
+    td.vac { background: var(--vac); }
+    .tot { font-weight: 800; background: #e8eaf6; color: var(--azul); min-width: 44px; }
+    .pct { font-weight: 700; background: #f3e5f5; color: #6a1b9a; min-width: 52px; font-size: 10px; }
+    tr.diarias td { background: #fff8e1; font-weight: 800; }
+    tr.diarias td.obra { background: #ffe082; justify-content: center; }
+    tr.viaje td { background: #fff3e0; font-weight: 800; }
+    tr.viaje td.obra { background: #ffcc80; justify-content: center; }
+    .leyenda { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 4px; font-size: 10.5px; }
+    .leyenda span { display: flex; align-items: center; gap: 4px; }
+    .caja { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--borde); display: inline-block; }
+    .caja.f { background: var(--festivo); }
+    .caja.v { background: var(--vac); }
+    .caja.s { background: var(--finde); }
+    .barra { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--borde); display: flex; gap: 4px; padding: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); z-index: 30; box-shadow: 0 -2px 8px #0002; }
+    .barra button { flex: 1; min-width: 0; padding: 10px 4px; border: 0; border-radius: 10px; font-weight: 800; font-size: 10.5px; cursor: pointer; }
+    .btn-add { background: #e8f5e9; color: #1b5e20; }
+    .btn-vac { background: #ffc000; color: #000; }
     .btn-guardar { background: var(--azul); color: #fff; }
-    .btn-limpiar { background: #f1f5f9; color: #334155; }
-
-    dialog {
-      width: min(92vw, 420px);
-      border: 1px solid var(--borde);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-    }
-    dialog input {
-      width: 100%;
-      font-size: 15px;
-      padding: 9px 11px;
-      margin-top: 10px;
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-    }
-    dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 14px 0 0; }
-    dialog button { padding: 9px 14px; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; }
-
+    .btn-limpiar { background: #eceff1; color: #37474f; }
+    .aviso { font-size: 10.5px; color: #546e7a; text-align: center; padding: 6px 12px; line-height: 1.4; }
     @media print {
-      header, .subbar, .barra, .leyenda, .aviso, .resumen-mes { display: none; }
-      main { padding: 0; max-width: none; }
-      .tabla-wrap { box-shadow: none; border: 0; }
+      header, .tabs, .barra, .leyenda, .aviso { display: none; }
+      main { padding: 0; }
+      .tabla-wrap { box-shadow: none; border-radius: 0; }
       table { font-size: 9px; }
-      td.dia input { width: 26px; height: 22px; }
-      .btn-del { display: none; }
+      td.dia input { width: 26px; height: 20px; }
+      td.obra .btn-del { display: none; }
     }
+    dialog { width: min(92vw, 420px); border: 0; border-radius: 12px; padding: 16px; box-shadow: 0 8px 30px #0006; }
+    dialog input { width: 100%; font-size: 16px; padding: 8px; margin-top: 10px; }
+    dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 14px 0 0; }
+    dialog button { padding: 10px 16px; border: 0; border-radius: 8px; font-weight: 700; }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-top">
-      <h1>CONTROL HORARIO</h1>
-      <span class="badge-anio">2027</span>
-    </div>
+    <h1>CONTROL HORARIO · 2027</h1>
     <div class="trabajador">
-      <label for="trabajadorInput">TRABAJADOR</label>
+      <label for="trabajadorInput">TRABAJADOR:</label>
       <input id="trabajadorInput" type="text" placeholder="Nombre del trabajador" maxlength="60">
     </div>
   </header>
-
-  <div class="subbar">
-    <div class="tabs" id="tabs"></div>
-    <div class="vista-switch" role="group" aria-label="Cambiar vista">
-      <button id="btnVistaTabla" class="active" onclick="cambiarVista('tabla')">Tabla</button>
-      <button id="btnVistaForm" onclick="cambiarVista('form')">Formulario</button>
-    </div>
-  </div>
-
+  <div class="tabs" id="tabs"></div>
   <main id="main"></main>
-
   <div class="leyenda">
-    <span><i class="caja f"></i> Festivo (FEST)</span>
-    <span><i class="caja v"></i> Vacaciones (VAC)</span>
-    <span><i class="caja s"></i> Fin de semana</span>
-    <span>Días laborables: horas numéricas (acepta decimales)</span>
+    <span><i class="caja f"></i> FIESTA (#70AD47) — bloqueado, texto FEST</span>
+    <span><i class="caja v"></i> VACACIONES (#FFC000) — bloqueado, texto VAC</span>
+    <span><i class="caja s"></i> FIN DE SEMANA (#CCCCFF) — bloqueado</span>
+    <span>Días laborables: solo números</span>
   </div>
-
   <div class="aviso">
-    En <strong>Formulario</strong> puedes rellenar un día con botones rápidos; en <strong>VACACIONES</strong> toca un día laborable para alternar VAC.
+    Pulsa <strong>＋ OBRA</strong> para añadir una fila nueva antes de HORAS DE VIAJE.<br>
+    Pulsa <strong>VACACIONES</strong> y luego toca un día laborable para marcarlo como VAC.
   </div>
-
   <div class="barra">
     <button class="btn-limpiar" onclick="limpiarMes()">LIMPIAR</button>
     <button class="btn-add" onclick="anadirObra()">＋ OBRA</button>
     <button class="btn-vac" id="btnVac" onclick="toggleModoVac()">VACACIONES</button>
     <button class="btn-guardar" onclick="exportarExcel()">EXPORTAR XLS</button>
   </div>
-
   <dialog id="dlg">
-    <div id="dlgTexto" style="font-weight:700;"></div>
+    <div id="dlgTexto"></div>
     <input id="dlgCampo" type="text" maxlength="60">
-    <menu>
-      <button id="dlgNo" style="background:#f1f5f9;color:#334155;">CANCELAR</button>
-      <button id="dlgSi" class="btn-guardar">ACEPTAR</button>
-    </menu>
+    <menu><button id="dlgNo">CANCELAR</button><button id="dlgSi" class="btn-guardar">ACEPTAR</button></menu>
   </dialog>
-
   <script>
     "use strict";
     const AÑO = 2027;
     const OBRAS_INICIALES = ["CADIAR", "CANTORIA", "EMERGENCIA GRANADA SUR", "LA VIÑUELA", "LINEA DE LA CONCEPCIÓN", "LOPEZ FONT"];
     const MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
-    const DIAS_SEMANA = ["DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"];
     const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     const FESTIVOS = { 0: [1, 4, 5, 6], 1: [], 2: [], 3: [], 4: [1], 5: [], 6: [], 7: [15], 8: [], 9: [12], 10: [1], 11: [6, 8, 25] };
     const CLAVE = "control_horario_2027_fqo_v5";
     const ID_VIAJE = "__VIAJE__";
-
     let datos = {};
     let obras = [];
     let vacaciones = {};
     let nombreTrabajador = "FRANCISCO QUILES OTERO";
     let mesActivo = 0;
-    let diaActivo = 1;
-    let vistaActual = "tabla";
     let modoVac = false;
     let siguienteId = 1;
 
     function dialogo(texto, valor) {
       return new Promise(resolver => {
-        const dlg = document.getElementById("dlg");
-        const campo = document.getElementById("dlgCampo");
+        const dlg = document.getElementById("dlg"), campo = document.getElementById("dlgCampo");
         document.getElementById("dlgTexto").textContent = texto;
         campo.hidden = valor === undefined;
         campo.value = valor === undefined ? "" : valor;
@@ -728,7 +147,6 @@
     }
 
     function uid() { return "o" + siguienteId++; }
-
     function cargar() {
       try {
         const obj = JSON.parse(localStorage.getItem(CLAVE) || "null");
@@ -754,63 +172,22 @@
         if (!datos[m][ID_VIAJE]) datos[m][ID_VIAJE] = {};
       }
     }
-
     function guardar() {
       try {
         localStorage.setItem(CLAVE, JSON.stringify({ datos, obras, vacaciones, nombreTrabajador, siguienteId }));
       } catch (error) {
-        console.error("No se pudieron guardar los datos.", error);
-        alert("No se pudieron guardar los cambios en este dispositivo. Exporta una copia de seguridad.");
+        console.error("No se pudieron guardar los datos. Comprueba el espacio disponible del navegador.", error);
+        alert("No se pudieron guardar los cambios en este teléfono. Exporta una copia de seguridad.");
       }
     }
-
     function diasMes(m) { return DIAS_MES[m]; }
-    function nombreDia(m, d) { return DIAS_SEMANA[new Date(AÑO, m, d).getDay()]; }
-    function esFinde(m, d) { const dow = new Date(AÑO, m, d).getDay(); return dow === 0 || dow === 6; }
+    function esFinde(m, d) {
+      const dow = new Date(AÑO, m, d).getDay();
+      return dow === 0 || dow === 6;
+    }
     function esFestivo(m, d) { return (FESTIVOS[m] || []).includes(d); }
     function esVac(m, d) { return !!vacaciones[m][d]; }
     function esBloqueado(m, d) { return esFinde(m, d) || esFestivo(m, d) || esVac(m, d); }
-
-    function setHoras(m, id, d, valorStr) {
-      const s = String(valorStr ?? "").replace(",", ".").trim();
-      if (s === "") {
-        delete datos[m][id][d];
-        return true;
-      }
-      if (/^-?\d*\.?\d*$/.test(s)) {
-        const num = Number.parseFloat(s);
-        if (Number.isFinite(num)) {
-          datos[m][id][d] = num;
-          return true;
-        }
-      }
-      return false;
-    }
-
-    function totalMesActual(m) {
-      const nd = diasMes(m);
-      const filas = [...obras.map(o => o.id), ID_VIAJE];
-      let total = 0;
-      let diasConHoras = 0;
-      for (let d = 1; d <= nd; d++) {
-        if (esBloqueado(m, d)) continue;
-        let sumaDia = 0;
-        filas.forEach(id => {
-          const v = datos[m][id]?.[d];
-          if (typeof v === "number" && Number.isFinite(v)) sumaDia += v;
-        });
-        if (sumaDia > 0) diasConHoras++;
-        total += sumaDia;
-      }
-      return { total, diasConHoras };
-    }
-
-    function cambiarVista(vista) {
-      vistaActual = vista;
-      document.getElementById("btnVistaTabla").classList.toggle("active", vista === "tabla");
-      document.getElementById("btnVistaForm").classList.toggle("active", vista === "form");
-      renderMes();
-    }
 
     async function anadirObra() {
       const nombre = await dialogo("Nombre de la nueva obra:", "NUEVA OBRA");
@@ -821,7 +198,6 @@
       guardar();
       renderMes();
     }
-
     async function eliminarObra(idObra) {
       const obra = obras.find(x => x.id === idObra);
       if (!obra || !await dialogo(`¿Eliminar la obra "${obra.nombre}" de todos los meses?`)) return;
@@ -830,18 +206,15 @@
       guardar();
       renderMes();
     }
-
     function renderTabs() {
       const cont = document.getElementById("tabs");
       cont.replaceChildren();
       MESES.forEach((nombre, i) => {
         const boton = document.createElement("button");
         boton.className = "tab" + (i === mesActivo ? " active" : "");
-        boton.textContent = nombre.slice(0, 3);
-        boton.title = nombre;
+        boton.textContent = nombre;
         boton.onclick = () => {
           mesActivo = i;
-          diaActivo = 1;
           modoVac = false;
           actualizarBotonVac();
           renderTabs();
@@ -850,7 +223,6 @@
         cont.appendChild(boton);
       });
     }
-
     function crearCeldaDia(m, id, d) {
       const td = document.createElement("td");
       td.className = "dia";
@@ -858,34 +230,35 @@
       if (esFestivo(m, d)) td.classList.add("festivo");
       else if (esFinde(m, d)) td.classList.add("finde");
       else if (esVac(m, d)) td.classList.add("vac");
-
       const input = document.createElement("input");
       input.type = "text";
       input.inputMode = "decimal";
       input.maxLength = 6;
-      const valor = datos[m][id]?.[d];
+      const valor = datos[m][id][d];
       input.value = valor !== undefined && valor !== null ? valor : "";
-
       if (bloqueado) {
         input.disabled = true;
         input.value = esVac(m, d) ? "VAC" : esFestivo(m, d) ? "FEST" : "";
       } else {
-        input.addEventListener("input", e => {
-          const prev = datos[m][id][d];
-          if (!setHoras(m, id, d, e.target.value)) {
-            e.target.value = prev !== undefined ? prev : "";
+        input.addEventListener("input", event => {
+          const s = event.target.value.replace(",", ".").trim();
+          if (s === "") delete datos[m][id][d];
+          else if (/^-?\d*\.?\d*$/.test(s) && !Number.isNaN(Number.parseFloat(s))) datos[m][id][d] = Number.parseFloat(s);
+          else {
+            event.target.value = datos[m][id][d] !== undefined ? datos[m][id][d] : "";
             return;
           }
           guardar();
           recalcular(m);
         });
-        input.addEventListener("blur", e => {
-          const s = e.target.value.replace(",", ".").trim();
-          if (s === "") {
+        input.addEventListener("blur", event => {
+          const s = event.target.value.replace(",", ".").trim();
+          if (s !== "" && !Number.isNaN(Number.parseFloat(s))) {
+            datos[m][id][d] = Number.parseFloat(s);
+            event.target.value = datos[m][id][d];
+          } else if (s === "") {
             delete datos[m][id][d];
-            e.target.value = "";
-          } else if (setHoras(m, id, d, s)) {
-            e.target.value = datos[m][id][d];
+            event.target.value = "";
           }
           guardar();
           recalcular(m);
@@ -894,53 +267,33 @@
       td.appendChild(input);
       return td;
     }
-
-    function renderResumen(main, m) {
-      const nd = diasMes(m);
-      const { total, diasConHoras } = totalMesActual(m);
-      const resumen = document.createElement("div");
-      resumen.className = "mes-header";
-      resumen.innerHTML = `<h2 class="mes-titulo">${MESES[m]} ${AÑO}</h2><span class="mes-meta">${nd} días · ${obras.length} obras</span>`;
-      main.appendChild(resumen);
-
-      const kpis = document.createElement("div");
-      kpis.className = "resumen-mes";
-      kpis.innerHTML = `
-        <div class="kpi"><small>Total mes</small><strong id="kpiTotal">${total} h</strong></div>
-        <div class="kpi"><small>Días trabajados</small><strong id="kpiDias">${diasConHoras}</strong></div>
-        <div class="kpi"><small>Media / día</small><strong id="kpiMedia">${diasConHoras ? (total / diasConHoras).toFixed(1) : "0.0"} h</strong></div>
-      `;
-      main.appendChild(kpis);
-    }
-
     function renderMes() {
       const m = mesActivo;
+      const nd = diasMes(m);
       const main = document.getElementById("main");
       main.replaceChildren();
-      renderResumen(main, m);
-
-      if (vistaActual === "form") renderFormulario(main, m);
-      else renderTabla(main, m);
-    }
-
-    function renderTabla(main, m) {
-      const nd = diasMes(m);
+      const titulo = document.createElement("div");
+      titulo.className = "mes-titulo";
+      const nombreMes = document.createElement("span");
+      nombreMes.textContent = `${MESES[m]} ${AÑO}`;
+      const resumen = document.createElement("small");
+      resumen.textContent = `${nd} días · ${obras.length} obras`;
+      titulo.append(nombreMes, resumen);
+      main.appendChild(titulo);
       const wrap = document.createElement("div");
       wrap.className = "tabla-wrap";
       const tabla = document.createElement("table");
-
       const thead = document.createElement("thead");
       const trh = document.createElement("tr");
       const thObra = document.createElement("th");
       thObra.className = "obra-h";
       thObra.textContent = "OBRA";
       trh.appendChild(thObra);
-
       for (let d = 1; d <= nd; d++) {
         const th = document.createElement("th");
-        th.innerHTML = `${d}<br><span style="font-size:8.5px;opacity:.75;">${nombreDia(m, d).slice(0,1)}</span>`;
-        if (esFestivo(m, d)) th.classList.add("festivo");
-        else if (esFinde(m, d)) th.classList.add("finde");
+        th.textContent = d;
+        if (esFestivo(m, d)) { th.style.background = "#70AD47"; th.style.color = "#fff"; }
+        else if (esFinde(m, d)) th.style.background = "#CCCCFF";
         trh.appendChild(th);
       }
       for (const texto of ["HORAS", "%"]) {
@@ -950,29 +303,25 @@
       }
       thead.appendChild(trh);
       tabla.appendChild(thead);
-
       const tbody = document.createElement("tbody");
       obras.forEach(obra => {
         const tr = document.createElement("tr");
         const tdObra = document.createElement("td");
         tdObra.className = "obra";
-
         const nombre = document.createElement("input");
         nombre.type = "text";
         nombre.maxLength = 40;
         nombre.value = obra.nombre;
-        nombre.addEventListener("input", e => { obra.nombre = e.target.value; guardar(); });
-
+        nombre.title = "Editar nombre de la obra";
+        nombre.addEventListener("input", event => { obra.nombre = event.target.value; guardar(); });
         const borrar = document.createElement("button");
         borrar.className = "btn-del";
         borrar.textContent = "✕";
+        borrar.title = "Eliminar esta obra";
         borrar.onclick = () => eliminarObra(obra.id);
-
         tdObra.append(nombre, borrar);
         tr.appendChild(tdObra);
-
         for (let d = 1; d <= nd; d++) tr.appendChild(crearCeldaDia(m, obra.id, d));
-
         const total = document.createElement("td");
         total.className = "tot";
         total.id = `tot-${m}-${obra.id}`;
@@ -982,7 +331,6 @@
         tr.append(total, porcentaje);
         tbody.appendChild(tr);
       });
-
       const viaje = document.createElement("tr");
       viaje.className = "viaje";
       const viajeLabel = document.createElement("td");
@@ -990,9 +338,14 @@
       viajeLabel.textContent = "HORAS DE VIAJE";
       viaje.appendChild(viajeLabel);
       for (let d = 1; d <= nd; d++) viaje.appendChild(crearCeldaDia(m, ID_VIAJE, d));
-      viaje.insertAdjacentHTML("beforeend", `<td class="tot" id="tot-${m}-${ID_VIAJE}"></td><td class="pct" id="pct-${m}-${ID_VIAJE}"></td>`);
+      const viajeTotal = document.createElement("td");
+      viajeTotal.className = "tot";
+      viajeTotal.id = `tot-${m}-${ID_VIAJE}`;
+      const viajePct = document.createElement("td");
+      viajePct.className = "pct";
+      viajePct.id = `pct-${m}-${ID_VIAJE}`;
+      viaje.append(viajeTotal, viajePct);
       tbody.appendChild(viaje);
-
       const diarias = document.createElement("tr");
       diarias.className = "diarias";
       const diariasLabel = document.createElement("td");
@@ -1007,119 +360,195 @@
         else if (esVac(m, d)) td.classList.add("vac");
         diarias.appendChild(td);
       }
-      diarias.insertAdjacentHTML("beforeend", `<td class="tot" id="tot-diarias-${m}"></td><td class="pct" id="pct-diarias-${m}"></td>`);
+      const diariasTotal = document.createElement("td");
+      diariasTotal.className = "tot";
+      diariasTotal.id = `tot-diarias-${m}`;
+      const diariasPct = document.createElement("td");
+      diariasPct.className = "pct";
+      diariasPct.id = `pct-diarias-${m}`;
+      diarias.append(diariasTotal, diariasPct);
       tbody.appendChild(diarias);
-
       tabla.appendChild(tbody);
       wrap.appendChild(tabla);
       main.appendChild(wrap);
       recalcular(m);
     }
-
-    function renderFormulario(main, m) {
+    function recalcular(m) {
       const nd = diasMes(m);
-      if (diaActivo > nd) diaActivo = 1;
-
-      const grid = document.createElement("div");
-      grid.className = "form-grid";
-
-      // Selector de días
-      const cardDias = document.createElement("div");
-      cardDias.className = "card";
-      cardDias.innerHTML = `
-        <div class="dia-selector-top">
-          <button type="button" id="prevDia">←</button>
-          <strong>Seleccionar día</strong>
-          <button type="button" id="nextDia">→</button>
-        </div>
-      `;
-      const chips = document.createElement("div");
-      chips.className = "dias-chips";
-      const filas = [...obras.map(o => o.id), ID_VIAJE];
-
-      for (let d = 1; d <= nd; d++) {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "dia-chip";
-        chip.textContent = d;
-        if (d === diaActivo) chip.classList.add("active");
-        if (esFestivo(m, d)) chip.classList.add("festivo");
-        else if (esFinde(m, d)) chip.classList.add("finde");
-        else if (esVac(m, d)) chip.classList.add("vac");
-
-        const tieneHoras = !esBloqueado(m, d) && filas.some(id => (datos[m][id]?.[d] || 0) > 0);
-        if (tieneHoras) chip.classList.add("con-horas");
-
-        chip.onclick = () => {
-          if (modoVac && !esFinde(m, d) && !esFestivo(m, d)) {
-            alternarVacaciones(m, d);
-            return;
-          }
-          diaActivo = d;
-          renderMes();
-        };
-        chips.appendChild(chip);
-      }
-      cardDias.appendChild(chips);
-      cardDias.querySelector("#prevDia").onclick = () => { diaActivo = diaActivo > 1 ? diaActivo - 1 : nd; renderMes(); };
-      cardDias.querySelector("#nextDia").onclick = () => { diaActivo = diaActivo < nd ? diaActivo + 1 : 1; renderMes(); };
-
-      // Formulario del día
-      const cardForm = document.createElement("div");
-      cardForm.className = "card";
-      const bloqueado = esBloqueado(m, diaActivo);
-      const estadoClase = esFestivo(m, diaActivo) ? "festivo" : esVac(m, diaActivo) ? "vac" : esFinde(m, diaActivo) ? "finde" : "laborable";
-      const estadoTexto = esFestivo(m, diaActivo) ? "FESTIVO" : esVac(m, diaActivo) ? "VACACIONES" : esFinde(m, diaActivo) ? "FIN DE SEMANA" : "LABORABLE";
-
-      let sumaDia = 0;
+      const totalDia = new Array(nd + 1).fill(0);
+      const filas = [...obras.map(obra => obra.id), ID_VIAJE];
+      let totalMes = 0;
       filas.forEach(id => {
-        if (!bloqueado && typeof datos[m][id]?.[diaActivo] === "number") sumaDia += datos[m][id][diaActivo];
-      });
-
-      cardForm.innerHTML = `
-        <div class="estado-dia">
-          <div>
-            <h2>${nombreDia(m, diaActivo)} ${diaActivo} de ${MESES[m]}</h2>
-            <small class="mes-meta">Total del día: <strong id="sumaDiaForm">${sumaDia} h</strong></small>
-          </div>
-          <span class="pill ${estadoClase}">${estadoTexto}</span>
-        </div>
-      `;
-
-      const items = [...obras.map(o => ({ id: o.id, nombre: o.nombre, esViaje: false })), { id: ID_VIAJE, nombre: "HORAS DE VIAJE", esViaje: true }];
-      items.forEach(item => {
-        const box = document.createElement("div");
-        box.className = "campo-obra" + (item.esViaje ? " viaje" : "");
-
-        const top = document.createElement("div");
-        top.className = "campo-obra-top";
-        top.innerHTML = `<label>${item.nombre}</label>`;
-
-        const controls = document.createElement("div");
-        controls.className = "campo-obra-controls";
-
-        const input = document.createElement("input");
-        input.type = "text";
-        input.inputMode = "decimal";
-        input.disabled = bloqueado;
-        input.value = bloqueado ? (esVac(m, diaActivo) ? "VAC" : esFestivo(m, diaActivo) ? "FEST" : "—") : (datos[m][item.id]?.[diaActivo] ?? "");
-        input.placeholder = "0";
-
-        const actualizarDesdeInput = () => {
-          const prev = datos[m][item.id][diaActivo];
-          if (!setHoras(m, item.id, diaActivo, input.value)) {
-            input.value = prev ?? "";
-            return;
+        let total = 0;
+        for (let d = 1; d <= nd; d++) {
+          if (esBloqueado(m, d)) continue;
+          const valor = datos[m][id][d];
+          if (typeof valor === "number" && Number.isFinite(valor)) {
+            total += valor;
+            totalDia[d] += valor;
           }
-          guardar();
-          renderMes();
-        };
+        }
+        const celda = document.getElementById(`tot-${m}-${id}`);
+        if (celda) celda.textContent = total;
+        totalMes += total;
+      });
+      filas.forEach(id => {
+        let total = 0;
+        for (let d = 1; d <= nd; d++) {
+          const valor = datos[m][id][d];
+          if (!esBloqueado(m, d) && typeof valor === "number" && Number.isFinite(valor)) total += valor;
+        }
+        const celda = document.getElementById(`pct-${m}-${id}`);
+        if (celda) celda.textContent = totalMes > 0 ? ((total / totalMes) * 100).toFixed(1) + "%" : "—";
+      });
+      for (let d = 1; d <= nd; d++) {
+        const celda = document.getElementById(`dia-${m}-${d}`);
+        if (celda) celda.textContent = totalDia[d] > 0 ? totalDia[d] : "";
+      }
+      const total = document.getElementById(`tot-diarias-${m}`);
+      const porcentaje = document.getElementById(`pct-diarias-${m}`);
+      if (total) total.textContent = totalMes;
+      if (porcentaje) porcentaje.textContent = totalMes > 0 ? "100%" : "—";
+    }
+    function actualizarBotonVac() {
+      const boton = document.getElementById("btnVac");
+      boton.textContent = modoVac ? "✔ MARCAR" : "VACACIONES";
+      boton.style.background = modoVac ? "#66bb6a" : "#FFC000";
+      boton.style.color = modoVac ? "#fff" : "#000";
+    }
+    function toggleModoVac() {
+      modoVac = !modoVac;
+      actualizarBotonVac();
+      const main = document.getElementById("main");
+      if (modoVac) main.addEventListener("click", clickEnDiaVac, true);
+      else main.removeEventListener("click", clickEnDiaVac, true);
+    }
+    function clickEnDiaVac(event) {
+      if (!modoVac) return;
+      const td = event.target.closest("td.dia");
+      if (!td) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const d = td.cellIndex;
+      const m = mesActivo;
+      if (!d || esFinde(m, d) || esFestivo(m, d)) return;
+      if (vacaciones[m][d]) delete vacaciones[m][d];
+      else {
+        vacaciones[m][d] = true;
+        obras.forEach(obra => { delete datos[m][obra.id][d]; });
+        delete datos[m][ID_VIAJE][d];
+      }
+      guardar();
+      renderMes();
+    }
+    async function limpiarMes() {
+      const m = mesActivo;
+      if (!await dialogo(`¿Borrar todas las horas de ${MESES[m]}?`)) return;
+      [...obras.map(obra => obra.id), ID_VIAJE].forEach(id => { datos[m][id] = {}; });
+      vacaciones[m] = {};
+      guardar();
+      renderMes();
+    }
+    function escaparHtml(valor) {
+      return String(valor).replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[caracter]);
+    }
+    async function exportarExcel() {
+      const m = mesActivo;
+      const nd = diasMes(m);
+      const trabajador = nombreTrabajador.trim() || "SIN NOMBRE";
+      const sugerido = `Control_Horario_${MESES[m]}_${AÑO}_${trabajador.replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_")}`;
+      const enApk = location.protocol === "file:";
+      const puedeGuardar = !enApk || !!window.Android;
+      const elegido = puedeGuardar ? await dialogo("Nombre del archivo Excel (sin extensión):", sugerido) : sugerido;
+      if (elegido === null) return;
+      const base = elegido.trim().replace(/\.xls$/i, "").replace(/[\\/:*?"<>|]/g, "_").replace(/[. ]+$/g, "") || "Control_Horario";
+      const filas = [...obras.map(obra => ({ id: obra.id, nombre: obra.nombre })), { id: ID_VIAJE, nombre: "HORAS DE VIAJE" }];
+      let totalMes = 0;
+      filas.forEach(fila => {
+        for (let d = 1; d <= nd; d++) {
+          const valor = datos[m][fila.id][d];
+          if (!esBloqueado(m, d) && typeof valor === "number") totalMes += valor;
+        }
+      });
+      const celdas = valores => "<tr>" + valores.map(valor => `<td>${escaparHtml(valor)}</td>`).join("") + "</tr>";
+      let html = '<!doctype html><html><head><meta charset="utf-8"></head><body><table border="1">';
+      html += celdas(["TRABAJADOR", trabajador]) + celdas(["AÑO", AÑO]) + celdas(["MES", MESES[m]]);
+      html += "<tr></tr>" + celdas(["OBRA", ...Array.from({ length: nd }, (_, i) => i + 1), "HORAS", "PORCENTAJE"]);
+      filas.forEach(fila => {
+        let total = 0;
+        const valores = [fila.nombre];
+        for (let d = 1; d <= nd; d++) {
+          const valor = datos[m][fila.id][d];
+          if (esBloqueado(m, d)) valores.push(esVac(m, d) ? "VAC" : esFestivo(m, d) ? "FEST" : "FINDE");
+          else {
+            valores.push(valor === undefined ? "" : valor);
+            if (typeof valor === "number") total += valor;
+          }
+        }
+        valores.push(total, totalMes > 0 ? ((total / totalMes) * 100).toFixed(1) + "%" : "—");
+        html += celdas(valores);
+      });
+      const sumasDiarias = ["DIARIAS"];
+      for (let d = 1; d <= nd; d++) {
+        let suma = 0;
+        filas.forEach(fila => {
+          const valor = datos[m][fila.id][d];
+          if (!esBloqueado(m, d) && typeof valor === "number") suma += valor;
+        });
+        sumasDiarias.push(esBloqueado(m, d) ? "" : suma || "");
+      }
+      sumasDiarias.push(totalMes, totalMes > 0 ? "100%" : "—");
+      html += celdas(sumasDiarias) + "</table></body></html>";
+      if (window.Android) {
+        const bytes = new TextEncoder().encode("\ufeff" + html);
+        Android.saveFile(btoa(Array.from(bytes, b => String.fromCharCode(b)).join("")), `${base}.xls`);
+        return;
+      }
+      if (!puedeGuardar) {
+        // Este APK no puede crear archivos: se copia la tabla para pegarla en Excel
+        const caja = document.createElement("div");
+        caja.innerHTML = html.slice(html.indexOf("<table"), html.indexOf("</body>"));
+        document.body.appendChild(caja);
+        const rango = document.createRange();
+        rango.selectNode(caja.firstChild);
+        getSelection().removeAllRanges();
+        getSelection().addRange(rango);
+        const copiado = document.execCommand("copy");
+        getSelection().removeAllRanges();
+        caja.remove();
+        await dialogo(copiado ? "Tabla copiada. Abre Excel, toca una celda y pulsa Pegar." : "No se pudo copiar la tabla.");
+        return;
+      }
+      const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `${base}.xls`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
-        input.addEventListener("change", actualizarDesdeInput);
-
-        controls.appendChild(input);
-        if (!bloqueado) {
-          [4, 8, 0].forEach(h => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "quick-btn";
+    cargar();
+    const trabajadorInput = document.getElementById("trabajadorInput");
+    trabajadorInput.value = nombreTrabajador;
+    trabajadorInput.addEventListener("input", event => {
+      nombreTrabajador = event.target.value;
+      guardar();
+    });
+    renderTabs();
+    renderMes();
+    actualizarBotonVac();
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.error("No se pudo activar el modo sin conexión.", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
